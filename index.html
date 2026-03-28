@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vitara — Nature's Finest Health Products</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vitara.css" />
+    <link rel="icon" href="/Vitara Herbal/herbal-treatment.png" />
+  </head>
+  <body>
+    <!-- ══════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════ -->
+    <nav id="navbar">
+      <div class="nav-logo">Vit<span>a</span>ra</div>
+
+      <ul class="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why Vitara</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <!-- CART BUTTON -->
+        <button class="cart-nav-btn" onclick="openCart()">
+          <span class="cart-icon">🛒</span>
+          My Cart
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="nav-cta" onclick="scrollToProducts()">Shop Now</button>
+      </div>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <span>🌿</span> 100% Natural &amp; Certified Organic
+        </div>
+        <h1>
+          Nourish your body<br />with <em>nature's finest</em><br />health
+          products
+        </h1>
+        <p>
+          Discover our curated collection of superfoods, herbal supplements, and
+          wellness essentials — crafted from the purest ingredients to fuel your
+          healthiest life.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-prim" onclick="scrollToProducts()">
+            Explore Products
+          </button>
+          <button
+            class="btn-sec"
+            onclick="
+              document
+                .getElementById('why')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Learn More
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hstat-num">50+</div>
+            <div class="hstat-label">Products</div>
+          </div>
+          <div>
+            <div class="hstat-num">98%</div>
+            <div class="hstat-label">Natural</div>
+          </div>
+          <div>
+            <div class="hstat-num">12K+</div>
+            <div class="hstat-label">Happy Customers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-showcase">
+          <div class="showcase-bg"></div>
+          <div class="showcase-leaf">🌿</div>
+          <div class="floating-pill pill-1">
+            <span class="pill-icon">✅</span> Certified Organic
+          </div>
+          <div class="floating-pill pill-2">
+            <span class="pill-icon">🧪</span> Lab Tested
+          </div>
+          <div class="floating-pill pill-3">
+            <span class="pill-icon">🌱</span> Non-GMO
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     BENEFITS STRIP
+══════════════════════════════════════ -->
+    <div class="benefits-strip">
+      <div class="benefits-strip-inner">
+        <div class="strip-item reveal">
+          <div class="strip-icon">🌾</div>
+          <div class="strip-title">100% Whole Foods</div>
+          <div class="strip-desc">
+            Every product made from minimally processed, whole-food ingredients
+          </div>
+        </div>
+        <div class="strip-item reveal">
+          <div class="strip-icon">🔬</div>
+          <div class="strip-title">Lab Verified</div>
+          <div class="strip-desc">
+            Third-party tested for purity, potency and safety before reaching
+            you
+          </div>
+        </div>
+        <div class="strip-item reveal">
+          <div class="strip-icon">♻️</div>
+          <div class="strip-title">Eco Packaging</div>
+          <div class="strip-desc">
+            Compostable and recyclable packaging to protect our planet
+          </div>
+        </div>
+        <div class="strip-item reveal">
+          <div class="strip-icon">🚚</div>
+          <div class="strip-title">Fast Delivery</div>
+          <div class="strip-desc">
+            Free shipping on all orders above ₹999. Delivered in 2–4 days
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     PRODUCTS
+══════════════════════════════════════ -->
+    <section id="products" class="products-section">
+      <div class="products-inner">
+        <div class="products-header reveal">
+          <div>
+            <div class="section-eyebrow">Our Collection</div>
+            <h2 class="section-title">
+              Health products that <em>actually work</em>
+            </h2>
+          </div>
+          <p class="products-desc">
+            Each product is thoughtfully sourced, rigorously tested, and
+            honestly priced for your wellbeing.
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs reveal" id="filterTabs">
+          <button class="ftab active" data-filter="all">All Products</button>
+          <button class="ftab" data-filter="superfood">Superfoods</button>
+          <button class="ftab" data-filter="supplement">Supplements</button>
+          <button class="ftab" data-filter="herbal">Herbal</button>
+          <button class="ftab" data-filter="immunity">Immunity</button>
+          <button class="ftab" data-filter="digestive">Digestive</button>
+        </div>
+
+        <!-- Product Cards Grid (rendered by JS) -->
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     WHY VITARA
+══════════════════════════════════════ -->
+    <section id="why" class="section">
+      <div class="section-eyebrow reveal">Why Choose Vitara</div>
+      <h2 class="section-title reveal">
+        Rooted in nature,<br /><em>backed by science</em>
+      </h2>
+
+      <div class="why-grid">
+        <div class="why-visual reveal">
+          <div class="why-bg-circle">🌍</div>
+          <div class="why-badge why-badge-1">
+            <div class="wbadge-num">5★</div>
+            <div class="wbadge-label">Customer Rating</div>
+          </div>
+          <div class="why-badge why-badge-2">
+            <div class="wbadge-num">0%</div>
+            <div class="wbadge-label">Artificial Additives</div>
+          </div>
+        </div>
+
+        <div class="why-points">
+          <div class="why-point reveal">
+            <div class="why-point-icon">🌿</div>
+            <div>
+              <div class="why-point-title">Ethically Sourced Ingredients</div>
+              <div class="why-point-desc">
+                We partner directly with farmers following regenerative
+                agriculture practices, ensuring every ingredient is grown with
+                care for the land and the people.
+              </div>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <div class="why-point-icon">🧬</div>
+            <div>
+              <div class="why-point-title">Science-Backed Formulations</div>
+              <div class="why-point-desc">
+                Our products are developed in collaboration with nutritionists,
+                Ayurvedic practitioners, and food scientists to deliver real,
+                measurable results.
+              </div>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <div class="why-point-icon">🛡️</div>
+            <div>
+              <div class="why-point-title">No Harmful Additives</div>
+              <div class="why-point-desc">
+                Zero artificial colors, preservatives, or synthetic sweeteners.
+                What's on the label is exactly what's inside — nothing more,
+                nothing less.
+              </div>
+            </div>
+          </div>
+          <div class="why-point reveal">
+            <div class="why-point-icon">💚</div>
+            <div>
+              <div class="why-point-title">Certified &amp; Transparent</div>
+              <div class="why-point-desc">
+                FSSAI, USDA Organic, and ISO certified. Every batch comes with a
+                full Certificate of Analysis available on our website.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+    <section id="testimonials" class="testi-section">
+      <div class="testi-inner">
+        <div class="section-eyebrow reveal">Real Stories</div>
+        <h2 class="section-title reveal">What our customers <em>say</em></h2>
+
+        <div class="testi-grid">
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-text">
+              "The Moringa powder has completely transformed my energy levels. I
+              feel more alert and less fatigued throughout the day. Truly a game
+              changer!"
+            </div>
+            <div class="testi-author">
+              <div class="testi-avatar">👩</div>
+              <div>
+                <div class="testi-name">Priya Sharma</div>
+                <div class="testi-role">Yoga Instructor, Bengaluru</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-text">
+              "I started taking Ashwagandha capsules for stress and within 3
+              weeks, I noticed a huge difference in my sleep quality and overall
+              calm. Highly recommended."
+            </div>
+            <div class="testi-author">
+              <div class="testi-avatar">👨</div>
+              <div>
+                <div class="testi-name">Rahul Mehta</div>
+                <div class="testi-role">Software Engineer, Pune</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card reveal">
+            <div class="testi-stars">★★★★★</div>
+            <div class="testi-text">
+              "Vitara's Turmeric Golden Milk mix is my new bedtime ritual. It's
+              creamy, delicious, and I wake up feeling refreshed every morning.
+              Love the quality."
+            </div>
+            <div class="testi-author">
+              <div class="testi-avatar">👩</div>
+              <div>
+                <div class="testi-name">Ananya Reddy</div>
+                <div class="testi-role">Nutritionist, Hyderabad</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+     NEWSLETTER
+══════════════════════════════════════ -->
+    <div class="newsletter reveal" id="contact">
+      <div class="nl-text">
+        <h2>Join the Vitara wellness community</h2>
+        <p>
+          Get weekly health tips, new product launches, and exclusive member
+          discounts right in your inbox.
+        </p>
+      </div>
+      <div class="nl-form">
+        <input
+          class="nl-input"
+          type="email"
+          placeholder="your@email.com"
+          id="nlEmail"
+        />
+        <button class="nl-btn" onclick="subscribe()">Subscribe Free</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-logo">Vit<span>a</span>ra</span>
+          <p>
+            Nature-powered health products for a life lived well. Every
+            ingredient chosen with purpose, every product crafted with love.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#">Superfoods</a></li>
+            <li><a href="#">Herbal Teas</a></li>
+            <li><a href="#">Supplements</a></li>
+            <li><a href="#">Immunity Boosters</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="footer-copy"
+          >© 2026 Vitara Health. All rights reserved.</span
+        >
+        <span style="font-size: 0.78rem"
+          >Made with 💚 for a healthier world</span
+        >
+      </div>
+    </footer>
+
+    <!-- ══════════════════════════════════════
+     PRODUCT DETAIL MODAL
+══════════════════════════════════════ -->
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+      onclick="closeModalOutside(event)"
+    >
+      <div class="modal" id="modal">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-inner" id="modalInner"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     CART SIDEBAR
+══════════════════════════════════════ -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+      <!-- Header -->
+      <div class="cart-header">
+        <div class="cart-title">
+          🛒 Your Cart
+          <span class="cart-title-count" id="cartTitleCount">0</span>
+        </div>
+        <button class="cart-close-btn" onclick="closeCart()">✕</button>
+      </div>
+
+      <!-- Items Area (rendered by JS) -->
+      <div class="cart-items-area" id="cartItemsArea">
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <div class="cart-empty-title">Your cart is empty</div>
+          <div class="cart-empty-sub">
+            Browse our healthy products and add your favourites!
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer with totals + confirm button (rendered by JS) -->
+      <div id="cartFooter"></div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     ORDER SUCCESS MODAL
+══════════════════════════════════════ -->
+    <div class="success-overlay" id="successOverlay">
+      <div class="success-modal">
+        <!-- Confetti -->
+        <div class="success-confetti" id="confettiContainer"></div>
+
+        <!-- Checkmark -->
+        <div class="success-checkmark">✅</div>
+
+        <div class="success-title">Order Placed!</div>
+        <div class="success-subtitle">
+          Your order has been placed successfully. 🎉<br />
+          Our team is packing your health goodies right now!
+        </div>
+
+        <div class="success-order-id" id="successOrderId">
+          Order ID: <strong>—</strong>
+        </div>
+
+        <!-- Items summary -->
+        <div class="success-items-summary" id="successItemsList"></div>
+
+        <button class="success-continue-btn" onclick="closeSuccess()">
+          Continue Shopping 🌿
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     TOAST NOTIFICATION
+══════════════════════════════════════ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ══════════════════════════════════════
+     JAVASCRIPT (external)
+══════════════════════════════════════ -->
+    <script src="vitara.js"></script>
+  </body>
+</html>
